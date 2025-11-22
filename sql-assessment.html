@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SQL Assessment Platform - Advanced Level</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    body {
+      background: #0f172a;
+      color: #e5e7eb;
+      padding: 32px 16px 48px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.5);
+      color: #7dd3fc;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 6px;
+      color: #f9fafb;
+    }
+
+    .subtitle {
+      color: #9ca3af;
+      margin-bottom: 20px;
+    }
+
+    .tagline {
+      color: #e5e7eb;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 28px;
+      font-size: 12px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #374151;
+      color: #9ca3af;
+    }
+
+    .card {
+      background: #020617;
+      border-radius: 16px;
+      border: 1px solid #1f2937;
+      padding: 18px 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .q-title {
+      font-size: 18px;
+      color: #f9fafb;
+    }
+
+    .q-label {
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid #374151;
+      color: #9ca3af;
+    }
+
+    .q-context {
+      font-size: 13px;
+      color: #d1d5db;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e5e7eb;
+      margin: 10px 0 4px;
+    }
+
+    ul {
+      margin-left: 18px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      color: #d1d5db;
+    }
+
+    li + li {
+      margin-top: 3px;
+    }
+
+    pre {
+      background: #020617;
+      border-radius: 10px;
+      border: 1px solid #1f2937;
+      padding: 10px 12px;
+      margin: 6px 0 10px;
+      overflow-x: auto;
+      font-size: 12px;
+      line-height: 1.35;
+      color: #e5e7eb;
+    }
+
+    code {
+      font-family: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco,
+        Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    .expected {
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 10px;
+      font-size: 12px;
+    }
+
+    th,
+    td {
+      border: 1px solid #1f2937;
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    th {
+      background: #020617;
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    td {
+      color: #d1d5db;
+    }
+
+    .footer {
+      margin-top: 30px;
+      font-size: 12px;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      h1 {
+        font-size: 22px;
+      }
+      .card {
+        padding: 14px 12px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">
+      <span>SQL Assessment Platform</span>
+      <span>• Advanced Level</span>
+    </div>
+
+    <h1>SQL Assessment – Advanced Level</h1>
+    <p class="subtitle">
+      Complete all 3 questions. All test cases must pass to clear the assessment.
+    </p>
+    <p class="tagline">
+      Focus areas: multi-table joins, self joins, aggregates, COALESCE, CASE,
+      filtering, and ordering.
+    </p>
+
+    <div class="pill-row">
+      <div class="pill">Joins &amp; Self Joins</div>
+      <div class="pill">Aggregation</div>
+      <div class="pill">COALESCE</div>
+      <div class="pill">CASE</div>
+      <div class="pill">Data Analytics Queries</div>
+    </div>
+
+    <!-- Question 1 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-title">Question 1: Customer Subscription Analytics</div>
+        <div class="q-label">Medium–Hard</div>
+      </div>
+      <p class="q-context">
+        You work for a streaming company. The marketing team wants to analyze
+        customer subscriptions, plan details, and who referred whom.
+      </p>
+
+      <div class="section-title">Database Schema</div>
+      <pre><code>CREATE TABLE customers (
+    customer_id   INT PRIMARY KEY,
+    customer_name VARCHAR(100) NOT NULL,
+    email         VARCHAR(150) NOT NULL,
+    referrer_id   INT,
+    FOREIGN KEY (referrer_id) REFERENCES customers(customer_id)
+);
+
+CREATE TABLE subscription_plans (
+    plan_id          INT PRIMARY KEY,
+    plan_name        VARCHAR(100) NOT NULL,
+    price            DECIMAL(10, 2) NOT NULL,
+    duration_months  INT NOT NULL
+);
+
+CREATE TABLE subscriptions (
+    subscription_id INT PRIMARY KEY,
+    customer_id     INT NOT NULL,
+    plan_id         INT NOT NULL,
+    start_date      DATE NOT NULL,
+    end_date        DATE NOT NULL,
+    FOREIGN KEY (customer_id) REFERENCES customers(customer_id),
+    FOREIGN KEY (plan_id) REFERENCES subscription_plans(plan_id)
+);</code></pre>
+
+      <div class="section-title">Your Task</div>
+      <ul>
+        <li><code>customer_name</code>: Name of the customer</li>
+        <li><code>plan_name</code>: Name of the subscription plan</li>
+        <li><code>price</code>: Plan price</li>
+        <li><code>referrer_name</code>: Name of the customer who referred them</li>
+        <li>
+          <code>total_months_subscribed</code>: Duration of the subscription in
+          months
+        </li>
+      </ul>
+
+      <div class="section-title">Requirements</div>
+      <ul>
+        <li>
+          Only include customers whose subscription lasted more than
+          <strong>6 months</strong>.
+        </li>
+        <li>
+          Use <strong>INNER JOIN</strong> between
+          <code>customers</code>, <code>subscriptions</code>, and
+          <code>subscription_plans</code>.
+        </li>
+        <li>
+          Use a <strong>LEFT SELF JOIN</strong> on <code>customers</code> to
+          get <code>referrer_name</code>.
+        </li>
+        <li>
+          Show <code>NULL</code> for <code>referrer_name</code> when the
+          customer has no referrer.
+        </li>
+        <li>
+          Compute duration in months using:<br />
+          <code
+            >(julianday(end_date) - julianday(start_date)) / 30.0</code
+          >
+          and alias it as <code>total_months_subscribed</code>.
+        </li>
+        <li>
+          Order results by <code>total_months_subscribed</code> in
+          <strong>descending</strong> order, then by
+          <code>customer_name</code> in <strong>ascending</strong> order.
+        </li>
+      </ul>
+
+      <div class="section-title">Expected Output (shape)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>customer_name</th>
+            <th>plan_name</th>
+            <th>price</th>
+            <th>referrer_name</th>
+            <th>total_months_subscribed</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>John Doe</td>
+            <td>Premium</td>
+            <td>499.00</td>
+            <td>NULL</td>
+            <td>12.40</td>
+          </tr>
+          <tr>
+            <td>Arjun Kumar</td>
+            <td>Basic</td>
+            <td>199.00</td>
+            <td>John Doe</td>
+            <td>8.30</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="expected">
+        Note: Exact values will depend on the test data, but the column names and
+        ordering must match.
+      </p>
+    </div>
+
+    <!-- Question 2 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-title">Question 2: Product Returns &amp; Inventory Analytics</div>
+        <div class="q-label">Advanced</div>
+      </div>
+      <p class="q-context">
+        You work for an e-commerce company. The operations team wants a report
+        showing product inventory, sales statistics, and return behaviour.
+      </p>
+
+      <div class="section-title">Database Schema</div>
+      <pre><code>CREATE TABLE products (
+    product_id   INT PRIMARY KEY,
+    product_name VARCHAR(100) NOT NULL,
+    category     VARCHAR(50)  NOT NULL,
+    price        DECIMAL(10, 2) NOT NULL,
+    stock        INT NOT NULL
+);
+
+CREATE TABLE orders (
+    order_id      INT PRIMARY KEY,
+    product_id    INT NOT NULL,
+    customer_name VARCHAR(100) NOT NULL,
+    quantity      INT NOT NULL,
+    order_date    DATE NOT NULL,
+    FOREIGN KEY (product_id) REFERENCES products(product_id)
+);
+
+CREATE TABLE returns (
+    return_id  INT PRIMARY KEY,
+    order_id   INT NOT NULL,
+    return_date DATE NOT NULL,
+    reason      VARCHAR(100),
+    FOREIGN KEY (order_id) REFERENCES orders(order_id)
+);</code></pre>
+
+      <div class="section-title">Your Task</div>
+      <ul>
+        <li><code>product_name</code></li>
+        <li><code>category</code></li>
+        <li><code>total_sold</code>: Total quantity sold</li>
+        <li><code>total_returned</code>: Total quantity returned</li>
+        <li>
+          <code>return_rate</code>: Percentage of returned items =
+          <code>(total_returned / total_sold) * 100</code>, rounded to 2 decimals
+        </li>
+        <li>
+          <code>stock_status</code>: <code>'Low'</code> if
+          <code>stock &lt; 50</code>, otherwise <code>'OK'</code>
+        </li>
+      </ul>
+
+      <div class="section-title">Requirements</div>
+      <ul>
+        <li>Include <strong>all products</strong>, even if they have no orders or returns.</li>
+        <li>
+          Use <strong>LEFT JOIN</strong> from <code>products</code> to
+          <code>orders</code>, and from <code>orders</code> to
+          <code>returns</code>.
+        </li>
+        <li>
+          Use <code>COALESCE</code> so that <code>total_sold</code>,
+          <code>total_returned</code>, and <code>return_rate</code> show
+          <code>0</code> / <code>0.00</code> when appropriate.
+        </li>
+        <li>
+          If <code>total_sold = 0</code>, then <code>return_rate</code> must be
+          <code>0.00</code>.
+        </li>
+        <li>
+          Order results by <code>total_sold</code> in
+          <strong>descending</strong> order, then by
+          <code>product_name</code> in <strong>ascending</strong> order.
+        </li>
+      </ul>
+
+      <div class="section-title">Expected Output (shape)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>product_name</th>
+            <th>category</th>
+            <th>total_sold</th>
+            <th>total_returned</th>
+            <th>return_rate</th>
+            <th>stock_status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Laptop Pro 15</td>
+            <td>Electronics</td>
+            <td>200</td>
+            <td>10</td>
+            <td>5.00</td>
+            <td>OK</td>
+          </tr>
+          <tr>
+            <td>Phone Case</td>
+            <td>Accessories</td>
+            <td>0</td>
+            <td>0</td>
+            <td>0.00</td>
+            <td>Low</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="expected">
+        Exact numbers will differ in tests, but your query must handle products
+        with no orders or returns.
+      </p>
+    </div>
+
+    <!-- Question 3 -->
+    <div class="card">
+      <div class="card-header">
+        <div class="q-title">
+          Question 3: Employee Bonus &amp; Department Spending Analysis
+        </div>
+        <div class="q-label">Advanced</div>
+      </div>
+      <p class="q-context">
+        HR wants insights into department spending, manager hierarchy, and bonus
+        distribution.
+      </p>
+
+      <div class="section-title">Database Schema</div>
+      <pre><code>CREATE TABLE departments (
+    dept_id   INT PRIMARY KEY,
+    dept_name VARCHAR(100) NOT NULL,
+    budget    DECIMAL(12, 2) NOT NULL
+);
+
+CREATE TABLE employees (
+    emp_id     INT PRIMARY KEY,
+    emp_name   VARCHAR(100) NOT NULL,
+    dept_id    INT NOT NULL,
+    manager_id INT,
+    salary     DECIMAL(10, 2) NOT NULL,
+    join_date  DATE NOT NULL,
+    FOREIGN KEY (dept_id) REFERENCES departments(dept_id),
+    FOREIGN KEY (manager_id) REFERENCES employees(emp_id)
+);
+
+CREATE TABLE bonuses (
+    bonus_id     INT PRIMARY KEY,
+    emp_id       INT NOT NULL,
+    bonus_amount DECIMAL(10, 2) NOT NULL,
+    bonus_date   DATE NOT NULL,
+    FOREIGN KEY (emp_id) REFERENCES employees(emp_id)
+);</code></pre>
+
+      <div class="section-title">Your Task</div>
+      <ul>
+        <li><code>emp_name</code>: Employee's name</li>
+        <li><code>dept_name</code>: Department name</li>
+        <li><code>manager_name</code>: Direct manager's name</li>
+        <li><code>total_bonus</code>: Sum of all bonuses received</li>
+        <li><code>salary</code>: Employee's salary</li>
+        <li>
+          <code>high_bonus_employee</code>: <code>'Yes'</code> if
+          <code>total_bonus &gt; 5000</code>, otherwise <code>'No'</code>
+        </li>
+      </ul>
+
+      <div class="section-title">Requirements</div>
+      <ul>
+        <li>
+          Use <strong>INNER JOIN</strong> between <code>employees</code> and
+          <code>departments</code>.
+        </li>
+        <li>
+          Use a <strong>LEFT SELF JOIN</strong> on <code>employees</code> to get
+          <code>manager_name</code>.
+        </li>
+        <li>
+          Use <strong>LEFT JOIN</strong> from <code>employees</code> to
+          <code>bonuses</code> so that employees with no bonuses are still
+          included.
+        </li>
+        <li>
+          Use <code>COALESCE</code> so that <code>total_bonus</code> shows
+          <code>0</code> when an employee has no bonus records.
+        </li>
+        <li>
+          Use a <code>CASE</code> expression for
+          <code>high_bonus_employee</code>.
+        </li>
+        <li>
+          Order results by <code>total_bonus</code> in
+          <strong>descending</strong> order, then by
+          <code>emp_name</code> in <strong>ascending</strong> order.
+        </li>
+      </ul>
+
+      <div class="section-title">Expected Output (shape)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>emp_name</th>
+            <th>dept_name</th>
+            <th>manager_name</th>
+            <th>total_bonus</th>
+            <th>salary</th>
+            <th>high_bonus_employee</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>David Brown</td>
+            <td>Sales</td>
+            <td>NULL</td>
+            <td>9000.00</td>
+            <td>120000.00</td>
+            <td>Yes</td>
+          </tr>
+          <tr>
+            <td>John Miller</td>
+            <td>IT</td>
+            <td>David Brown</td>
+            <td>3000.00</td>
+            <td>80000.00</td>
+            <td>No</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="expected">
+        The exact values will differ per dataset, but the column names, logic,
+        and ordering must match.
+      </p>
+    </div>
+
+    <div class="footer">
+      Created for practice. Students should write a single SQL query for each
+      question and validate against the test database.
+    </div>
+  </div>
+</body>
+</html>
